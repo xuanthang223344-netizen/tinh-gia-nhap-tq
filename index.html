@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Giá Nhập Hàng TQ → VN | nhanhorder.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Compact Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">NO</div>
+        <div>
+          <h1>Tính Giá Nhập TQ → VN</h1>
+          <span>Chuẩn bảng giá kho nhanhorder.com</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="rate-pill" for="exchangeRateInput">
+          <span>Tỷ giá 1 ¥ =</span>
+          <input type="number" id="exchangeRateInput" value="3600" min="100" step="10" />
+          <span>đ</span>
+        </label>
+        <button type="button" class="btn" id="btnOpenTariff">Bảng giá kho</button>
+        <button type="button" class="btn" id="btnReset">Làm mới</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <!-- LEFT: Simple Config + Product Inputs -->
+      <div class="left-col">
+        <!-- Warehouse Config -->
+        <section class="card">
+          <div class="config-body">
+            <div class="config-row">
+              <div class="field">
+                <span class="field-label">Hình thức</span>
+                <div class="segmented" id="orderTypeSeg">
+                  <button type="button" data-val="order" class="active accent-active">Order</button>
+                  <button type="button" data-val="consignment">Ký gửi</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Kho nhận VN</span>
+                <div class="segmented" id="routeSeg">
+                  <button type="button" data-val="hn" class="active">Hà Nội</button>
+                  <button type="button" data-val="hcm">TP.HCM</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="vipLevelSelect">Cấp khách hàng</label>
+                <select id="vipLevelSelect">
+                  <option value="thuong">Thường (CK 0% · Cọc 80%)</option>
+                  <option value="dong">Đồng (CK 5% · Cọc 70%)</option>
+                  <option value="bac">Bạc (CK 10% · Cọc 65%)</option>
+                  <option value="vang">Vàng (CK 15% · Cọc 60%)</option>
+                  <option value="bach_kim">Bạch Kim (CK 20% · Cọc 60%)</option>
+                  <option value="kim_cuong">Kim Cương (CK 25% · Cọc 55%)</option>
+                  <option value="master">Master (CK 30% · Cọc 50%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="options-bar">
+              <div class="check-group">
+                <label class="check-pill" id="pillInspection">
+                  <input type="checkbox" id="chkInspection" />
+                  <span>Kiểm đếm</span>
+                </label>
+                <label class="check-pill" id="pillWood">
+                  <input type="checkbox" id="chkWoodCrating" />
+                  <span>Đóng gỗ</span>
+                </label>
+                <label class="check-pill" id="pillShock">
+                  <input type="checkbox" id="chkShockproof" />
+                  <span>Chống sốc</span>
+                </label>
+              </div>
+              <span class="num" id="liveRateText" style="font-size:12px; font-weight:700; color:var(--amber);"></span>
+            </div>
+
+            <!-- Consignment notice -->
+            <div class="note-banner" id="consignmentBanner">
+              <span><strong>Ký gửi (Bằng Tường):</strong> Miễn phí mua hàng; không áp dụng kiểm đếm &amp; đóng gỗ.</span>
+            </div>
+
+            <!-- > 500kg Negotiable rate -->
+            <div class="note-banner" id="negotiableBanner">
+              <span><strong>Trên 500kg (Thương lượng):</strong> Nhập đơn giá cước đã chốt:</span>
+              <div class="input-group" style="width:155px;">
+                <input type="number" id="customNegotiatedRateInput" value="18000" min="1000" step="500" />
+                <span class="suffix">đ/kg</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product Lines -->
+        <section class="items-stack" id="itemsList"></section>
+
+        <button type="button" class="btn btn-dashed" id="btnAddItem">+ Thêm sản phẩm khác vào cùng đơn</button>
+      </div>
+
+      <!-- RIGHT: Single Clean Summary Card -->
+      <aside class="right-col">
+        <div class="card">
+          <div class="sum-hero">
+            <div class="sum-hero-top">
+              <span id="heroLabel">GIÁ NHẬP VỀ VN / 1 CON</span>
+              <span id="heroTag" style="color:#fda4af;">ORDER · HN</span>
+            </div>
+            <div class="sum-hero-main num" id="heroMainVal">0 đ</div>
+            <div class="sum-hero-meta num" id="heroSubVal">Tổng đơn: 0 đ · 0 sp · 0 kg</div>
+          </div>
+
+          <div class="sum-list" id="summaryList"></div>
+
+          <div class="deposit-strip num" id="depositStrip">
+            <div>
+              <span id="depositLbl" style="color:var(--muted);">Đặt cọc (80%)</span>
+              <strong id="depositVal">0 đ</strong>
+            </div>
+            <div>
+              <span style="color:var(--muted);">Còn lại khi nhận</span>
+              <strong id="remainVal">0 đ</strong>
+            </div>
+          </div>
+
+          <div class="sum-actions">
+            <button type="button" class="btn btn-primary" id="btnCopy">Copy kết quả</button>
+            <button type="button" class="btn" id="btnExportCsv">Xuất Excel</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Simple Tariff Modal -->
+  <div class="modal-backdrop" id="tariffModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Bảng giá kho nhanhorder.com">
+      <div class="modal-head">
+        <h2>Bảng giá kho nhanhorder.com (đang áp dụng tô màu đỏ)</h2>
+        <button type="button" class="btn btn-xs" id="btnCloseTariff">Đóng ✕</button>
+      </div>
+      <div class="modal-body" id="tariffBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="pricing-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
